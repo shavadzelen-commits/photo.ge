@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[სახელი გვარი] — მედიცინის სტუდენტი</title>
+<meta name="description" content="პირადი გვერდი: მედიცინის სტუდენტი. ნამუშევრები, უნარები და კონტაქტი.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&family=Noto+Serif+Georgian:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== ცვლადები ===== */
+:root{
+  color-scheme: light dark;
+  --bg:      light-dark(#ffffff, #0f1113);
+  --soft:    light-dark(#f6f7f7, #15181b);
+  --ink:     light-dark(#101316, #eef1f1);
+  --mute:    light-dark(#5a6166, #9aa3a8);
+  --line:    light-dark(#e2e6e6, #272c30);
+  --acc:     light-dark(#0f766e, #2dd4bf);
+  --accInk:  light-dark(#ffffff, #04231f);
+  --accSoft: light-dark(rgba(15,118,110,.08), rgba(45,212,191,.13));
+  --panel:   light-dark(#f4f6f6, #e7ebeb);
+  --grid:    light-dark(rgba(16,19,22,.045), rgba(238,241,241,.05));
+  --wrap: 1140px;
+  --pad: 24px;
+  --head: 62px;
+  --r: 6px;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ===== ბაზისი ===== */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size:17px;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+h1,h2,h3{
+  font-family:"Noto Serif Georgian", Georgia, serif;
+  font-weight:800; line-height:1.14; margin:0; letter-spacing:-.015em;
+}
+h3{ font-weight:700; }
+p{ margin:0; }
+img{ max-width:100%; display:block; }
+a{ color:inherit; }
+
+:focus-visible{ outline:2px solid var(--acc); outline-offset:3px; border-radius:3px; }
+
+/* ===== ბადე-კარკასი ===== */
+.wrap{
+  width:100%; max-width:var(--wrap);
+  margin-inline:auto;
+  padding-inline:var(--pad);
+  border-inline:1px solid var(--line);   /* კლინიკური ვერტიკალური თამასები */
+}
+section{ border-top:1px solid var(--line); }
+section:first-of-type{ border-top:0; }
+.block{ padding-block:72px; }
+.sec-head{ margin-bottom:34px; }
+
+.label{
+  font-family:var(--mono);
+  font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--mute);
+  display:flex; align-items:center; gap:12px;
+  margin:0 0 16px;
+}
+.label .num{
+  color:var(--acc); font-weight:700;
+  padding:3px 8px;
+  border:1px solid var(--acc);
+  border-radius:3px;
+  line-height:1.2;
+}
+.label::after{
+  content:""; flex:1 1 auto; height:1px; background:var(--line);
+}
+.h2{ font-size:clamp(30px, 5.4vw, 46px); }
+.lead{ color:var(--mute); margin-top:14px; max-width:60ch; }
+
+/* ===== ზედა ზოლი ===== */
+.header{
+  position:sticky; top:0; z-index:50;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header__in{
+  min-height:var(--head);
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.logo{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:"Noto Serif Georgian", Georgia, serif;
+  font-weight:800; font-size:17px; text-decoration:none; padding:10px 0;
+}
+.logo__mark{
+  width:26px; height:26px; flex:none;
+  display:grid; place-items:center;
+  background:var(--acc); color:var(--accInk);
+  border-radius:3px; font-size:16px; line-height:1;
+  font-family:system-ui, sans-serif; font-weight:700;
+}
+.nav{ display:flex; align-items:center; }
+.nav a{
+  position:relative;
+  text-decoration:none; color:var(--mute);
+  font-size:14px; font-weight:500;
+  padding:12px 16px; min-height:44px;
+  display:inline-flex; align-items:center;
+  transition:color .18s ease;
+}
+.nav a + a{ border-left:1px solid var(--line); }
+.nav a::after{
+  content:""; position:absolute; left:16px; right:16px; bottom:10px;
+  height:1px; background:var(--acc);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .2s ease;
+}
+.nav a:hover{ color:var(--ink); }
+.nav a:hover::after{ transform:scaleX(1); }
+
+.burger{
+  display:none;
+  width:44px; height:44px;
+  align-items:center; justify-content:center;
+  background:transparent; color:var(--ink);
+  border:1px solid var(--line); border-radius:var(--r);
+  cursor:pointer;
+}
+.burger span{
+  display:block; width:18px; height:1.5px; background:currentColor;
+  position:relative; transition:background .2s ease;
+}
+.burger span::before,.burger span::after{
+  content:""; position:absolute; left:0; width:18px; height:1.5px;
+  background:currentColor; transition:transform .22s ease, top .22s ease;
+}
+.burger span::before{ top:-6px; }
+.burger span::after{ top:6px; }
+.burger[aria-expanded="true"] span{ background:transparent; }
+.burger[aria-expanded="true"] span::before{ top:0; transform:rotate(45deg); }
+.burger[aria-expanded="true"] span::after{ top:0; transform:rotate(-45deg); }
+
+@media (max-width:860px){
+  .burger{ display:inline-flex; }
+  .nav{
+    position:absolute; left:0; right:0; top:100%;
+    flex-direction:column; align-items:stretch;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+    display:none;
+  }
+  .nav.open{ display:flex; }
+  .nav a{ font-size:16px; padding:15px var(--pad); border-top:1px solid var(--line); }
+  .nav a + a{ border-left:0; }
+  .nav a::after{ left:var(--pad); right:var(--pad); bottom:12px; }
+}
+
+/* ===== ღილაკები ===== */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  min-height:48px; padding:12px 22px;
+  border-radius:var(--r); border:1px solid transparent;
+  font:inherit; font-size:15px; font-weight:700;
+  text-decoration:none; cursor:pointer;
+  transition:background .18s ease, color .18s ease, border-color .18s ease;
+}
+.btn--acc{ background:var(--acc); color:var(--accInk); }
+.btn--acc:hover{ background:color-mix(in srgb, var(--acc) 84%, #000); }
+.btn--ghost{ background:transparent; color:var(--ink); border-color:var(--line); }
+.btn--ghost:hover{ border-color:var(--acc); color:var(--acc); }
+.btn .arrow{ font-family:var(--mono); transition:transform .18s ease; }
+.btn:hover .arrow{ transform:translateX(3px); }
+
+/* ===== Hero ===== */
+.hero .wrap{ padding-block:0; }
+.hero__grid{
+  display:grid; grid-template-columns:1fr;
+  align-items:stretch;
+}
+.hero__text{ padding-block:clamp(40px, 7vw, 76px); }
+.hero h1{ font-size:clamp(38px, 7.4vw, 68px); }
+.hero__sub{
+  font-family:var(--mono);
+  font-size:clamp(13px, 2.4vw, 15px);
+  letter-spacing:.14em; text-transform:uppercase;
+  color:var(--acc); margin-top:18px;
+}
+.hero__cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+.hero__meta{
+  display:flex; flex-wrap:wrap; gap:0;
+  margin-top:40px; border:1px solid var(--line); border-radius:var(--r);
+  overflow:hidden;
+}
+.hero__meta div{
+  flex:1 1 160px; padding:14px 16px;
+  border-left:1px solid var(--line);
+}
+.hero__meta div:first-child{ border-left:0; }
+.hero__meta dt{
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--mute); margin:0;
+}
+.hero__meta dd{ margin:4px 0 0; font-size:15px; font-weight:500; }
+
+/* ილუსტრაციის უჯრა */
+.figure{
+  position:relative; margin:0;
+  order:-1;                             /* მობილურზე ილუსტრაცია ტექსტის ზემოთ */
+  border-bottom:1px solid var(--line);
+  background:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--soft);
+  display:grid; place-items:center;
+  padding:28px 20px 0;
+  min-height:320px;
+}
+.figure img{
+  width:auto;
+  height:clamp(290px, 44vw, 430px);
+  object-fit:contain; object-position:bottom;
+  mix-blend-mode:multiply;              /* თეთრი ფონი ქრება */
+  align-self:end;
+}
+.figure__tag{
+  position:absolute; left:16px; top:16px;
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--bg); color:var(--ink);
+  border:1px solid var(--line); border-radius:var(--r);
+  padding:7px 12px;
+  font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+}
+.figure__tag svg{ width:15px; height:15px; color:var(--acc); flex:none; }
+/* კუთხის ჯვრები */
+.figure::before,.figure::after{
+  content:"+"; position:absolute; color:var(--mute); opacity:.5;
+  font-family:var(--mono); font-size:14px; line-height:1;
+}
+.figure::before{ right:12px; top:12px; }
+.figure::after{ right:12px; bottom:12px; }
+
+@media (min-width:900px){
+  .hero__grid{ grid-template-columns:1.1fr .9fr; }
+  .hero__text{ padding-right:48px; }
+  .figure{ order:0; border-bottom:0; border-left:1px solid var(--line); padding-top:40px; }
+}
+
+/* ===== ბარათების ბადე (უთამასო) ===== */
+.cards{
+  display:grid; gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  overflow:hidden;
+  grid-template-columns:repeat(auto-fit, minmax(min(100%, 258px), 1fr));
+}
+.cell{
+  background:var(--bg);
+  padding:28px 24px;
+  transition:background .2s ease;
+}
+.cell:hover{ background:var(--soft); }
+.cell__top{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; margin-bottom:18px;
+}
+.cell__idx{
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+  color:var(--mute);
+}
+.cell__icon{
+  width:34px; height:34px; border-radius:var(--r);
+  display:grid; place-items:center;
+  background:var(--accSoft); color:var(--acc);
+}
+.cell__icon svg{ width:18px; height:18px; }
+.cell h3{ font-size:19px; }
+.cell p{ color:var(--mute); margin-top:10px; font-size:16px; }
+.cell__link{
+  display:inline-flex; align-items:center; gap:7px;
+  margin-top:20px; min-height:44px;
+  color:var(--acc); font-weight:700; font-size:14px;
+  font-family:var(--mono); letter-spacing:.06em;
+  text-decoration:none;
+}
+.cell__link:hover{ text-decoration:underline; }
+.cell__link span{ transition:transform .18s ease; }
+.cell__link:hover span{ transform:translateX(4px); }
+
+/* ===== უნარები ===== */
+.chips{ display:flex; flex-wrap:wrap; gap:10px; }
+.chip{
+  display:inline-flex; align-items:center; gap:9px;
+  min-height:46px; padding:10px 18px;
+  border:1px solid var(--line); border-radius:var(--r);
+  font-size:16px; font-weight:500;
+  transition:border-color .18s ease, color .18s ease, background .18s ease;
+}
+.chip::before{
+  content:"+"; font-family:var(--mono); font-size:13px; color:var(--acc);
+}
+.chip:hover{ border-color:var(--acc); color:var(--acc); background:var(--accSoft); }
+
+/* ===== კონტაქტი ===== */
+.contact__box{
+  border:1px solid var(--line); border-radius:var(--r);
+  display:grid; gap:1px; background:var(--line);
+  grid-template-columns:1fr;
+  overflow:hidden;
+}
+.contact__cell{ background:var(--bg); padding:24px; }
+.contact__key{
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--mute); margin-bottom:8px;
+}
+.contact__mail{
+  font-family:var(--mono);
+  font-size:clamp(15px, 3.6vw, 20px); font-weight:700;
+  color:var(--ink); text-decoration:none;
+  overflow-wrap:anywhere;
+  border-bottom:1px solid var(--acc); padding-bottom:3px;
+}
+.contact__mail:hover{ color:var(--acc); }
+.contact__cell--act{
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px;
+}
+.copy-state{
+  font-family:var(--mono); font-size:12px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--acc);
+  opacity:0; transition:opacity .2s ease;
+}
+.copy-state.show{ opacity:1; }
+@media (min-width:720px){
+  .contact__box{ grid-template-columns:1.2fr .8fr; }
+}
+
+/* ===== ქვედა ზოლი ===== */
+.footer{ border-top:1px solid var(--line); }
+.footer .wrap{
+  padding-block:22px;
+  display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;
+  font-family:var(--mono); font-size:12px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--mute);
+}
+
+/* ===== გამოჩენა ===== */
+.reveal{ opacity:0; transform:translateY(12px); transition:opacity .55s ease, transform .55s ease; }
+.reveal.in{ opacity:1; transform:none; }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+  .reveal{ opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== ზედა ზოლი ===== -->
+<header class="header">
+  <div class="wrap header__in">
+    <a class="logo" href="#top">
+      <span class="logo__mark" aria-hidden="true">✚</span>
+      [სახელი გვარი]
+    </a>
+
+    <button class="burger" id="burger" type="button"
+            aria-expanded="false" aria-controls="nav" aria-label="მენიუს გახსნა">
+      <span aria-hidden="true"></span>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="მთავარი ნავიგაცია">
+      <a href="#about">ჩემ შესახებ</a>
+      <a href="#works">ნამუშევრები</a>
+      <a href="#skills">უნარები</a>
+      <a href="#contact">კონტაქტი</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== მთავარი ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__grid">
+        <div class="hero__text">
+          <p class="label"><span class="num">00</span> მედიცინის სტუდენტი</p>
+          <h1>[სახელი გვარი]</h1>
+          <p class="hero__sub">სწავლა — უფრო მარტივად</p>
+          <p class="lead">საიტი სტუდენტებისთვის, რომელიც სასწავლო პროცესის გამარტივებას ემსახურება.</p>
+
+          <div class="hero__cta">
+            <a class="btn btn--acc" href="#works">ნამუშევრები <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#contact">დამიკავშირდი</a>
+          </div>
+
+          <dl class="hero__meta">
+            <div><dt>სტატუსი</dt><dd>მედიცინის სტუდენტი</dd></div>
+            <div><dt>ჰობი</dt><dd>დეტექტიური წიგნები</dd></div>
+            <div><dt>მიზანი</dt><dd>პირველი ჩემს მიმართულებაში</dd></div>
+          </dl>
+        </div>
+
+        <figure class="figure">
+          <p class="figure__tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 3v6a5 5 0 0 0 10 0V3"></path>
+              <path d="M4 3h3M15 3h3"></path>
+              <path d="M11 14v2a5 5 0 0 0 10 0v-2"></path>
+              <circle cx="21" cy="12" r="2"></circle>
+            </svg>
+            მომავალი ექიმი
+          </p>
+          <img src="photo.jpg" alt="[სახელი გვარი] — მედიცინის სტუდენტი, თეთრ ხალათში, სტეტოსკოპით" width="268" height="740">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ჩემ შესახებ ===== -->
+  <section id="about">
+    <div class="wrap block reveal">
+      <div class="sec-head">
+        <p class="label"><span class="num">01</span> ჩემ შესახებ</p>
+        <h2 class="h2">ვინ ვარ და რა მინდა</h2>
+        <p class="lead">მოკლედ ჩემზე — სწავლა, ჰობი და მიზანი.</p>
+      </div>
+
+      <div class="cards">
+        <article class="cell">
+          <div class="cell__top">
+            <span class="cell__idx">01 / 03</span>
+            <span class="cell__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21a8 8 0 0 1 16 0"></path>
+              </svg>
+            </span>
+          </div>
+          <h3>ვინ ვარ</h3>
+          <p>ვარ მედიცინის სტუდენტი.</p>
+        </article>
+
+        <article class="cell">
+          <div class="cell__top">
+            <span class="cell__idx">02 / 03</span>
+            <span class="cell__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path>
+                <path d="M6 17h13"></path>
+              </svg>
+            </span>
+          </div>
+          <h3>ჰობი</h3>
+          <p>ჩემი ჰობია დეტექტიური წიგნების კითხვა.</p>
+        </article>
+
+        <article class="cell">
+          <div class="cell__top">
+            <span class="cell__idx">03 / 03</span>
+            <span class="cell__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="12" cy="12" r="1"></circle>
+              </svg>
+            </span>
+          </div>
+          <h3>მიზანი</h3>
+          <p>ჩემი მიზანია ვიყო მედიცინაში ჩემს მიმართულებაში პირველი.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ნამუშევრები ===== -->
+  <section id="works">
+    <div class="wrap block reveal">
+      <div class="sec-head">
+        <p class="label"><span class="num">02</span> ნამუშევრები</p>
+        <h2 class="h2">რაზეც ვმუშაობ</h2>
+        <p class="lead">პროექტები და მასალები, რომლებიც სწავლას ამარტივებს.</p>
+      </div>
+
+      <div class="cards">
+        <article class="cell">
+          <div class="cell__top"><span class="cell__idx">01 / 03</span></div>
+          <h3>[ნამუშევრის სახელი 1]</h3>
+          <p>[მოკლე აღწერა]</p>
+          <a class="cell__link" href="[ბმული]">ნახვა <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="cell">
+          <div class="cell__top"><span class="cell__idx">02 / 03</span></div>
+          <h3>[ნამუშევრის სახელი 2]</h3>
+          <p>[მოკლე აღწერა]</p>
+          <a class="cell__link" href="[ბმული]">ნახვა <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="cell">
+          <div class="cell__top"><span class="cell__idx">03 / 03</span></div>
+          <h3>[ნამუშევრის სახელი 3]</h3>
+          <p>[მოკლე აღწერა]</p>
+          <a class="cell__link" href="[ბმული]">ნახვა <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== უნარები ===== -->
+  <section id="skills">
+    <div class="wrap block reveal">
+      <div class="sec-head">
+        <p class="label"><span class="num">03</span> უნარები</p>
+        <h2 class="h2">რა ვიცი და რას ვსწავლობ</h2>
+      </div>
+
+      <div class="chips">
+        <span class="chip">[უნარი 1]</span>
+        <span class="chip">[უნარი 2]</span>
+        <span class="chip">[უნარი 3]</span>
+        <span class="chip">[უნარი 4]</span>
+        <span class="chip">[უნარი 5]</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== კონტაქტი ===== -->
+  <section id="contact">
+    <div class="wrap block reveal">
+      <div class="sec-head">
+        <p class="label"><span class="num">04</span> კონტაქტი</p>
+        <h2 class="h2">დამიკავშირდი</h2>
+        <p class="lead">თუ გაქვს კითხვა ან იდეა, მომწერე:</p>
+      </div>
+
+      <div class="contact__box">
+        <div class="contact__cell">
+          <p class="contact__key">ელ-ფოსტა</p>
+          <a class="contact__mail" id="mail" href="mailto:shavadzelen@gmail.com">shavadzelen@gmail.com</a>
+        </div>
+        <div class="contact__cell contact__cell--act">
+          <button class="btn btn--ghost" id="copyBtn" type="button">მისამართის კოპირება</button>
+          <span class="copy-state" id="copyState" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> [სახელი გვარი]</span>
+    <span>მედიცინის სტუდენტი</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* --- მიმდინარე წელი --- */
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* --- მობილური მენიუ --- */
+  var burger = document.getElementById("burger");
+  var nav = document.getElementById("nav");
+
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "მენიუს დახურვა" : "მენიუს გახსნა");
+  }
+
+  burger.addEventListener("click", function () {
+    setMenu(burger.getAttribute("aria-expanded") !== "true");
+  });
+
+  nav.addEventListener("click", function (e) {
+    if (e.target.closest("a")) setMenu(false);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("open")) {
+      setMenu(false);
+      burger.focus();
+    }
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 860) setMenu(false);
+  });
+
+  /* --- ელ-ფოსტის კოპირება --- */
+  var copyBtn = document.getElementById("copyBtn");
+  var copyState = document.getElementById("copyState");
+  var mail = document.getElementById("mail").textContent.trim();
+  var timer;
+
+  function say(msg) {
+    copyState.textContent = msg;
+    copyState.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(function () { copyState.classList.remove("show"); }, 2600);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  copyBtn.addEventListener("click", function () {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(mail).then(
+        function () { say("დაკოპირდა ✓"); },
+        function () { say(fallbackCopy(mail) ? "დაკოპირდა ✓" : "დააკოპირე ხელით"); }
+      );
+    } else {
+      say(fallbackCopy(mail) ? "დაკოპირდა ✓" : "დააკოპირე ხელით");
+    }
+  });
+
+  /* --- გამოჩენა სქროლზე --- */
+  var items = document.querySelectorAll(".reveal");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduce || !("IntersectionObserver" in window)) {
+    items.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
